@@ -1255,6 +1255,10 @@
         participant.isRunning = true;
         if (!timerInterval) timerInterval = setInterval(updateTimer, 100);
       } else {
+        const nowElapsed = Date.now() - participant.startTime;
+        if (nowElapsed > participant.lastLapTime) {
+          recordLap(participantIndex);
+        }
         participant.elapsedTime = Date.now() - participant.startTime;
         participant.isRunning = false;
         if (!timerParticipants.some(item => item.isRunning)) {
@@ -1264,7 +1268,7 @@
         const totalDisplay = document.getElementById(`timer-total-${participantIndex}`);
         const lapDisplay = document.getElementById(`current-lap-${participantIndex}`);
         if (totalDisplay) totalDisplay.textContent = formatTimeMs(participant.elapsedTime);
-        if (lapDisplay) lapDisplay.textContent = formatTimeMs(participant.elapsedTime - participant.lastLapTime);
+        if (lapDisplay) lapDisplay.textContent = "00:00.0";
       }
 
       updateTimerControls();
