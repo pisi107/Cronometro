@@ -123,6 +123,48 @@
       gap: 10px;
     }
 
+    /* SETUP MULTI-PILOTA */
+    .setup-rider-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .setup-rider-row select {
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    .btn-remove-rider {
+      width: 48px;
+      min-height: 48px;
+      margin-bottom: 0;
+      padding: 0;
+      background: rgba(255, 77, 85, 0.14);
+      border: 1px solid rgba(255, 77, 85, 0.4);
+      color: #ff8a90;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-add-rider {
+      background: rgba(255, 100, 45, 0.12);
+      border: 1px dashed var(--accent);
+      color: #ff9b70;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .btn-add-rider:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     /* BOTTONI SELEZIONE MANCHE */
     .btn-group {
       display: flex;
@@ -195,7 +237,18 @@
       margin-top: 3px;
     }
 
-    #timer-riders-container.dual { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    #timer-riders-container.multi {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      #timer-riders-container.multi {
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      }
+    }
+
     .participant-total-label { color: var(--text-sub); font-size: 0.75rem; text-align: center; letter-spacing: 0.8px; }
     .participant-card { min-width: 0; }
     .participant-card h2 { margin-bottom: 12px; overflow-wrap: anywhere; }
@@ -203,15 +256,18 @@
     .participant-alert-info { color: var(--text-sub); font-size: 0.8rem; text-align: center; margin: 10px 0; min-height: 2.4em; }
     .participant-lap-button { height: 76px; touch-action: manipulation; }
     .participant-lap-button:disabled { opacity: 0.5; cursor: not-allowed; }
-    #timer-riders-container.dual .participant-card { padding: 10px; margin-bottom: 0; }
-    #timer-riders-container.dual .participant-card h2 { font-size: 0.9rem; }
-    #timer-riders-container.dual .participant-timer-total { font-size: 1.65rem; }
-    #timer-riders-container.dual .timer-secondary { font-size: 0.68rem; }
-    #timer-riders-container.dual .timer-secondary strong { font-size: 1.2rem; }
-    #timer-riders-container.dual .participant-alert-info { font-size: 0.68rem; min-height: 3.6em; }
-    #timer-riders-container.dual .participant-lap-button { height: 64px; padding: 8px 4px; font-size: 1rem; }
-    #timer-riders-container.dual .lap-table th, #timer-riders-container.dual .lap-table td { padding: 6px 2px; font-size: 0.68rem; }
-    #timer-riders-container.dual .lap-table th:nth-child(4), #timer-riders-container.dual .lap-table td:nth-child(4) { display: none; }
+
+    #timer-riders-container.multi .participant-card { padding: 10px; margin-bottom: 0; }
+    #timer-riders-container.multi .participant-card h2 { font-size: 0.9rem; }
+    #timer-riders-container.multi .participant-timer-total { font-size: 1.65rem; }
+    #timer-riders-container.multi .timer-secondary { font-size: 0.68rem; }
+    #timer-riders-container.multi .timer-secondary strong { display: block; font-size: 1.2rem; margin-top: 2px; }
+    #timer-riders-container.multi .participant-alert-info { font-size: 0.68rem; min-height: 3.6em; }
+    #timer-riders-container.multi .participant-lap-button { height: 64px; padding: 8px 4px; font-size: 1rem; }
+    #timer-riders-container.multi .lap-table th,
+    #timer-riders-container.multi .lap-table td { padding: 6px 2px; font-size: 0.68rem; }
+    #timer-riders-container.multi .lap-table th:nth-child(4),
+    #timer-riders-container.multi .lap-table td:nth-child(4) { display: none; }
 
     .alert-banner {
       display: none;
@@ -421,7 +477,7 @@
     }
     .brand-pill span { width: 6px; height: 6px; border-radius: 50%; background: var(--success); box-shadow: 0 0 9px rgba(184,243,90,0.8); }
 
-    main { width: 100%; max-width: 920px; margin: 0 auto; padding: 16px 14px 90px; }
+    main { width: 100%; max-width: 1040px; margin: 0 auto; padding: 16px 14px 90px; }
     .card {
       position: relative;
       background: linear-gradient(145deg, rgba(23,29,37,0.98), rgba(17,21,27,0.98));
@@ -436,7 +492,7 @@
     .card h2::first-letter { color: var(--accent); }
     .session-status { padding: 14px 16px; border-left: 3px solid var(--accent); }
     .section-kicker { color: #778391; font-size: 0.6rem; font-weight: 900; letter-spacing: 1.6px; margin-bottom: 5px; }
-    #live-session-info { color: #f6f7f9; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.2px; }
+    #live-session-info { color: #f6f7f9; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.2px; line-height: 1.35; }
     #target-alert-info { color: #98a3af; font-size: 0.75rem; margin-top: 5px; line-height: 1.4; }
 
     select, input {
@@ -453,8 +509,17 @@
     .btn-duration { background: #11161c; border-color: #303943; color: #c3ccd5; border-radius: 11px; }
     .btn-duration.active { background: rgba(255,100,45,0.12); border-color: var(--accent); color: #ff9b70; }
 
+    /* ACCENTI COLORATI PER I PILOTI (1-8) */
     .participant-card { border-top: 2px solid var(--rider-accent, var(--accent)); }
-    #timer-riders-container.dual .participant-card:nth-child(2) { --rider-accent: #63c9f2; }
+    #timer-riders-container.multi .participant-card:nth-child(1) { --rider-accent: #ff642d; }
+    #timer-riders-container.multi .participant-card:nth-child(2) { --rider-accent: #63c9f2; }
+    #timer-riders-container.multi .participant-card:nth-child(3) { --rider-accent: #b8f35a; }
+    #timer-riders-container.multi .participant-card:nth-child(4) { --rider-accent: #b68cff; }
+    #timer-riders-container.multi .participant-card:nth-child(5) { --rider-accent: #ffd166; }
+    #timer-riders-container.multi .participant-card:nth-child(6) { --rider-accent: #ff6b9d; }
+    #timer-riders-container.multi .participant-card:nth-child(7) { --rider-accent: #4ee2c0; }
+    #timer-riders-container.multi .participant-card:nth-child(8) { --rider-accent: #ffa94d; }
+
     .participant-card h2 { color: var(--rider-accent, var(--accent)); }
     .participant-timer-total {
       font-variant-numeric: tabular-nums;
@@ -473,7 +538,7 @@
     .btn-stop { background: linear-gradient(135deg, #ff696c, #e53c4c); color: white; }
     .btn-lap { background: linear-gradient(135deg, #51c9f4, #198cda); color: #07131c; box-shadow: 0 8px 24px rgba(47,166,225,0.18); }
     .btn-reset { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.12); color: #ff9b8c; box-shadow: none; }
-    .participant-start-button { height: 64px; font-size: 1.02rem; }
+    .participant-start-button { height: 58px; font-size: 0.96rem; }
     .participant-lap-button:disabled { filter: saturate(0.45); box-shadow: none; }
     .btn-accent { background: linear-gradient(135deg, #ff884a, var(--accent)); border-radius: 11px; box-shadow: 0 8px 22px rgba(255,100,45,0.14); }
 
@@ -519,8 +584,8 @@
       .brand-emblem { flex-basis: 40px; height: 40px; }
       .brand-pill { font-size: 0.48rem; padding: 6px 7px; }
       header.brand-header h1 { font-size: 0.92rem; }
-      #timer-riders-container.dual { gap: 7px; }
-      #timer-riders-container.dual .participant-card { padding: 8px; }
+      #timer-riders-container.multi { gap: 7px; }
+      #timer-riders-container.multi .participant-card { padding: 8px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -560,7 +625,6 @@
       .pdf-footer { display: flex; justify-content: space-between; margin-top: 22px; padding-top: 10px; border-top: 1px solid #d8dee5; color: #89939e; font-size: 8px; letter-spacing: 0.4px; }
       .pdf-empty { padding: 18px; border: 1px dashed #c4cdd6; border-radius: 8px; color: #697583; font-size: 10px; }
     }
-
   </style>
 </head>
 <body>
@@ -593,11 +657,8 @@
       <div class="card">
         <h2>⚙️ Configura Manche</h2>
         
-        <label>Pilota 1</label>
-        <select id="setup-rider" onchange="updateSetupPreview()"></select>
-
-        <label>Pilota 2 (facoltativo)</label>
-        <select id="setup-rider-2" onchange="updateSetupPreview()"></select>
+        <div id="setup-riders-container"></div>
+        <button type="button" id="add-setup-rider-btn" class="btn-add-rider" onclick="addSetupRiderSlot()">+ Aggiungi Pilota (max 8)</button>
 
         <label>Pista</label>
         <select id="setup-track" onchange="updateSetupPreview()"></select>
@@ -610,11 +671,11 @@
         </div>
 
         <div id="calc-preview" class="calc-info">
-          Seleziona un pilota e una pista per calcolare l'avviso dei -2 giri.
+          Seleziona almeno un pilota e una pista per calcolare l'avviso dei -2 giri.
         </div>
       </div>
 
-      <button class="btn-accent big-btn" onclick="applySetupAndGoToTimer()">PRONTO PER PARTERE ➔</button>
+      <button class="btn-accent big-btn" onclick="applySetupAndGoToTimer()">PRONTO PER PARTIRE ➔</button>
     </div>
 
     <!-- PAGE 3: GESTIONE PILOTI E PISTE -->
@@ -678,6 +739,8 @@
 
   <script>
     // --- DATI BASE ---
+    const MAX_RIDERS = 8;
+
     let riders = JSON.parse(localStorage.getItem('mx_riders_v2')) || [];
     const ridersWithoutPlaceholder = riders.filter(rider => String(rider).trim().toLowerCase() !== 'io');
     if (ridersWithoutPlaceholder.length !== riders.length) {
@@ -691,12 +754,12 @@
     let archive = JSON.parse(localStorage.getItem('mx_archive_v2')) || [];
 
     let selectedDurationMin = 20;
-    let currentRider = "";
-    let currentRider2 = "";
+    let setupRiderSlots = [""]; // Array da 1 a 8 elementi con i valori scelti
+    let currentRiders = [];
     let currentTrack = null;
     let alertTimeSec = 0;
 
-    // Timer condiviso: i piloti partono insieme, ma registrano i giri separatamente.
+    // Timer indipendenti per ciascun pilota selezionato
     let timerInterval = null;
     let timerParticipants = [];
 
@@ -713,23 +776,86 @@
       if (pageId === 'archive') renderArchive();
     }
 
-    // --- GESTIONE SETUP & DROP-DOWN ---
+    // --- GESTIONE SETUP & DROP-DOWN (FINO A 8 PILOTI) ---
     function renderSetupDropdowns() {
-      const rSelect = document.getElementById('setup-rider');
-      const r2Select = document.getElementById('setup-rider-2');
+      const container = document.getElementById('setup-riders-container');
       const tSelect = document.getElementById('setup-track');
-      const previousRider = currentRider;
-      const previousRider2 = currentRider2;
       const previousTrackName = currentTrack && currentTrack.name;
-      rSelect.innerHTML = '<option value="">Seleziona pilota</option>' + riders.map(r => `<option value="${r}">${r}</option>`).join('');
-      r2Select.innerHTML = '<option value="">Nessun secondo pilota</option>' + riders.map(r => `<option value="${r}">${r}</option>`).join('');
-      tSelect.innerHTML = tracks.map((track, index) => `<option value="${index}">${track.name}</option>`).join('');
-      rSelect.value = riders.includes(previousRider) ? previousRider : (riders[0] || '');
-      r2Select.value = riders.includes(previousRider2) && previousRider2 !== rSelect.value ? previousRider2 : '';
+
+      // Ripristina i piloti correnti se disponibili, altrimenti garantisce almeno 1 slot
+      if (currentRiders.length > 0 && setupRiderSlots.every(v => !v)) {
+        setupRiderSlots = currentRiders.slice(0, MAX_RIDERS);
+      }
+      if (setupRiderSlots.length === 0) {
+        setupRiderSlots = [riders[0] || ""];
+      }
+
+      // Valida i valori negli slot rispetto alla lista piloti e impedisce duplicati
+      const seen = new Set();
+      setupRiderSlots = setupRiderSlots.slice(0, MAX_RIDERS).map((val, idx) => {
+        if (!riders.includes(val) || seen.has(val)) {
+          if (idx === 0 && riders.length > 0) {
+            const firstAvailable = riders.find(r => !seen.has(r)) || "";
+            if (firstAvailable) seen.add(firstAvailable);
+            return firstAvailable;
+          }
+          return "";
+        }
+        seen.add(val);
+        return val;
+      });
+
+      container.innerHTML = setupRiderSlots.map((selectedVal, index) => {
+        const isFirst = index === 0;
+        const placeholder = isFirst ? 'Seleziona pilota' : `Seleziona pilota ${index + 1}`;
+        const optionsHtml = [`<option value="">${placeholder}</option>`]
+          .concat(riders.map(r => {
+            const isSelectedElsewhere = setupRiderSlots.some((otherVal, otherIdx) => otherIdx !== index && otherVal === r);
+            return `<option value="${escapeHtml(r)}" ${r === selectedVal ? 'selected' : ''} ${isSelectedElsewhere ? 'disabled' : ''}>${escapeHtml(r)}</option>`;
+          }))
+          .join('');
+
+        return `
+          <div class="setup-rider-row">
+            <div style="flex:1;">
+              <label>Pilota ${index + 1}${isFirst ? '' : ' (facoltativo)'}</label>
+              <select onchange="onSetupRiderChange(${index}, this.value)">${optionsHtml}</select>
+            </div>
+            ${isFirst ? '' : `<button type="button" class="btn-remove-rider" title="Rimuovi pilota" style="margin-top: 22px;" onclick="removeSetupRiderSlot(${index})">✕</button>`}
+          </div>
+        `;
+      }).join('');
+
+      const addBtn = document.getElementById('add-setup-rider-btn');
+      const canAddMore = setupRiderSlots.length < MAX_RIDERS && (riders.length === 0 || setupRiderSlots.length < riders.length);
+      addBtn.disabled = !canAddMore;
+      addBtn.textContent = setupRiderSlots.length >= MAX_RIDERS
+        ? `Limite massimo raggiunto (${MAX_RIDERS} piloti)`
+        : `+ Aggiungi Pilota (${setupRiderSlots.length}/${MAX_RIDERS})`;
+
+      tSelect.innerHTML = tracks.map((track, index) => `<option value="${index}">${escapeHtml(track.name)}</option>`).join('');
       const previousTrackIndex = tracks.findIndex(track => track.name === previousTrackName);
       tSelect.value = String(previousTrackIndex >= 0 ? previousTrackIndex : (tracks.length ? 0 : ''));
 
       updateSetupPreview();
+    }
+
+    function onSetupRiderChange(slotIndex, value) {
+      setupRiderSlots[slotIndex] = value;
+      renderSetupDropdowns();
+    }
+
+    function addSetupRiderSlot() {
+      if (setupRiderSlots.length >= MAX_RIDERS) return;
+      const unusedRider = riders.find(r => !setupRiderSlots.includes(r)) || "";
+      setupRiderSlots.push(unusedRider);
+      renderSetupDropdowns();
+    }
+
+    function removeSetupRiderSlot(slotIndex) {
+      if (slotIndex <= 0) return;
+      setupRiderSlots.splice(slotIndex, 1);
+      renderSetupDropdowns();
     }
 
     function setDuration(min, btn) {
@@ -740,41 +866,39 @@
     }
 
     function updateSetupPreview() {
-      const rVal = document.getElementById('setup-rider').value;
-      const r2Select = document.getElementById('setup-rider-2');
-      if (r2Select.value && r2Select.value === rVal) r2Select.value = '';
-      const r2Val = r2Select.value;
+      const validRiders = Array.from(new Set(setupRiderSlots.filter(Boolean))).slice(0, MAX_RIDERS);
       const tIdx = document.getElementById('setup-track').value;
 
-      if (!rVal || tIdx === "" || !tracks[tIdx]) {
-        currentRider = "";
-        currentRider2 = "";
+      if (validRiders.length === 0 || tIdx === "" || !tracks[tIdx]) {
+        currentRiders = [];
         currentTrack = null;
         alertTimeSec = 0;
-        document.getElementById('calc-preview').innerHTML = "Seleziona un pilota e una pista valida.";
+        document.getElementById('calc-preview').innerHTML = "Seleziona almeno un pilota e una pista valida.";
         return;
       }
 
-      currentRider = rVal;
-      currentRider2 = r2Val;
+      currentRiders = validRiders;
       currentTrack = tracks[tIdx];
 
-      const pilotInfo = r2Val ? `Piloti: <b>${currentRider}</b> e <b>${currentRider2}</b>` : `Pilota: <b>${currentRider}</b>`;
+      const pilotLabel = currentRiders.length === 1 ? "Pilota" : `Piloti (${currentRiders.length})`;
+      const pilotInfo = `${pilotLabel}: <b>${currentRiders.map(escapeHtml).join(', ')}</b>`;
       const totalMancheSec = selectedDurationMin * 60;
       const hasLapTimeReference = Number(currentTrack.lapTimeSec) > 0;
+
       if (hasLapTimeReference) {
         const estimatedLaps = Math.round(totalMancheSec / currentTrack.lapTimeSec);
         const alertLap = estimatedLaps - 2;
         alertTimeSec = Math.max(0, alertLap * currentTrack.lapTimeSec);
         document.getElementById('calc-preview').innerHTML = `
-          ${pilotInfo} | Pista: <b>${currentTrack.name}</b><br>
-          Giri totali stimati: <b>~${estimatedLaps} giri</b><br>
+          ${pilotInfo}<br>
+          Pista: <b>${escapeHtml(currentTrack.name)}</b> | Giri stimati: <b>~${estimatedLaps} giri</b><br>
           Avviso -2 giri previsto a: <b style="color:var(--accent); font-size:1.1rem;">${formatTimeSec(alertTimeSec)}</b>
         `;
       } else {
         alertTimeSec = 0;
         document.getElementById('calc-preview').innerHTML = `
-          ${pilotInfo} | Pista: <b>${currentTrack.name}</b><br>
+          ${pilotInfo}<br>
+          Pista: <b>${escapeHtml(currentTrack.name)}</b><br>
           L'avviso -2 giri verrà calcolato automaticamente dopo i primi 2 giri cronometrati di ciascun pilota.
         `;
       }
@@ -782,14 +906,14 @@
 
     function applySetupAndGoToTimer() {
       updateSetupPreview();
-      if (!currentRider || !currentTrack) {
+      if (currentRiders.length === 0 || !currentTrack) {
         alert("Aggiungi o seleziona almeno un pilota e scegli una pista.");
         return;
       }
 
       resetTimer();
-      timerParticipants = [currentRider, currentRider2].filter(Boolean).map(createTimerParticipant);
-      document.getElementById('live-session-info').textContent = `${currentRider}${currentRider2 ? ` + ${currentRider2}` : ""} @ ${currentTrack.name} (${selectedDurationMin} MIN)`;
+      timerParticipants = currentRiders.map(createTimerParticipant);
+      document.getElementById('live-session-info').textContent = `${currentRiders.join(' + ')} @ ${currentTrack.name} (${selectedDurationMin} MIN)`;
       document.getElementById('target-alert-info').textContent = alertTimeSec > 0
         ? `Avviso -2 giri previsto a ${formatTimeSec(alertTimeSec)}; ogni pilota registra i propri passaggi.`
         : "Avviso -2 giri calcolato automaticamente dopo i primi 2 giri di ciascun pilota.";
@@ -810,7 +934,6 @@
 
     function addTrack() {
       const name = document.getElementById('new-track-name').value.trim();
-
       if (name) {
         tracks.push({ name });
         localStorage.setItem('mx_tracks_v2', JSON.stringify(tracks));
@@ -820,9 +943,9 @@
     }
 
     function renderDataLists() {
-      document.getElementById('riders-list-display').innerHTML = "<b>Piloti:</b> " + riders.join(', ');
+      document.getElementById('riders-list-display').innerHTML = "<b>Piloti (" + riders.length + "):</b> " + (riders.length ? riders.map(escapeHtml).join(', ') : "Nessun pilota inserito");
       document.getElementById('tracks-list-display').innerHTML = "<b>Piste:</b><br>" + 
-        tracks.map(t => `• ${t.name}`).join('<br>');
+        tracks.map(t => `• ${escapeHtml(t.name)}`).join('<br>');
     }
 
     // --- CRONOMETRO LIVE LOGIC ---
@@ -843,10 +966,11 @@
 
     function renderTimerParticipants() {
       const container = document.getElementById('timer-riders-container');
-      const isDual = timerParticipants.length === 2;
-      container.classList.toggle('dual', isDual);
+      const isMulti = timerParticipants.length >= 2;
+      container.classList.toggle('multi', isMulti);
+
       if (timerParticipants.length === 0) {
-        container.innerHTML = '<div class="card" style="color:var(--text-sub);text-align:center;">Configura una manche e scegli uno o due piloti.</div>';
+        container.innerHTML = '<div class="card" style="color:var(--text-sub);text-align:center;">Configura una manche e scegli da 1 a 8 piloti.</div>';
         updateTimerControls();
         return;
       }
@@ -856,9 +980,9 @@
           <h2>🏁 ${escapeHtml(participant.rider)}</h2>
           <div class="participant-total-label">TEMPO TOTALE</div>
           <div class="participant-timer-total" id="timer-total-${index}">${formatTimeMs(participant.elapsedTime)}</div>
-          <div class="timer-secondary">Giro attuale<strong id="current-lap-${index}">${formatTimeMs(participant.elapsedTime - participant.lastLapTime)}</strong></div>
+          <div class="timer-secondary">Giro attuale <strong id="current-lap-${index}">${formatTimeMs(participant.elapsedTime - participant.lastLapTime)}</strong></div>
           <div class="participant-alert-info" id="participant-alert-${index}">${participant.dynamicAlertTimeSec > 0 ? `Avviso -2 giri previsto a ${formatTimeSec(participant.dynamicAlertTimeSec)}` : 'Avviso calcolato dopo i primi 2 giri'}</div>
-          ${isDual ? `<button class="big-btn participant-start-button ${participant.isRunning ? 'btn-stop' : 'btn-start'}" id="participant-start-${index}" onclick="toggleParticipantTimer(${index})">${participant.isRunning ? 'PAUSA / FERMA' : participant.elapsedTime > 0 ? 'RIPRENDI' : 'AVVIA'}</button>` : ''}
+          ${isMulti ? `<button class="big-btn participant-start-button ${participant.isRunning ? 'btn-stop' : 'btn-start'}" id="participant-start-${index}" onclick="toggleParticipantTimer(${index})">${participant.isRunning ? 'PAUSA / FERMA' : participant.elapsedTime > 0 ? 'RIPRENDI' : 'AVVIA'}</button>` : ''}
           <button class="big-btn btn-lap participant-lap-button" onclick="recordLap(${index})" ${participant.isRunning ? '' : 'disabled'}>REGISTRA GIRO</button>
           <h3>Giri completati: <span id="lap-count-${index}">${participant.lapCounter}</span></h3>
           <table class="lap-table">
@@ -874,13 +998,15 @@
 
     function updateTimerControls() {
       const mainBtn = document.getElementById('main-action-btn');
-      const isDual = timerParticipants.length === 2;
-      mainBtn.classList.toggle('hidden', isDual);
-      if (!isDual && timerParticipants.length === 1) {
+      const isMulti = timerParticipants.length >= 2;
+      mainBtn.classList.toggle('hidden', isMulti);
+
+      if (!isMulti && timerParticipants.length === 1) {
         const participant = timerParticipants[0];
         mainBtn.textContent = participant.isRunning ? "PAUSA / FERMA" : participant.elapsedTime > 0 ? "RIPRENDI / SALVA" : "AVVIA CRONOMETRO";
         mainBtn.className = `big-btn ${participant.isRunning ? 'btn-stop' : 'btn-start'}`;
       }
+
       timerParticipants.forEach((participant, index) => {
         const startBtn = document.getElementById(`participant-start-${index}`);
         const lapBtn = document.querySelectorAll('.participant-lap-button')[index];
