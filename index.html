@@ -165,23 +165,24 @@
       cursor: not-allowed;
     }
 
-    /* BOTTONI SELEZIONE MANCHE */
+    /* BOTTONI SELEZIONE MODALITÀ E DURATA */
     .btn-group {
       display: flex;
       gap: 10px;
       margin-bottom: 10px;
     }
 
-    .btn-duration {
+    .btn-mode, .btn-duration {
       flex: 1;
       background: #2a2a2a;
       border: 2px solid #444;
       font-weight: bold;
       padding: 12px;
       border-radius: 8px;
+      cursor: pointer;
     }
 
-    .btn-duration.active {
+    .btn-mode.active, .btn-duration.active {
       border-color: var(--accent);
       background: rgba(255, 107, 0, 0.2);
       color: var(--accent);
@@ -210,16 +211,96 @@
       line-height: 1.4;
     }
 
-    /* CRONOMETRO LIVE UI */
-    #timer-display {
-      font-size: 3.6rem;
-      font-weight: 900;
-      font-family: monospace;
-      text-align: center;
-      margin: 5px 0;
-      color: #fff;
+    /* PANNELLO COMANDI RAPIDO IN ALTO */
+    .quick-controls-card {
+      padding: 12px 14px;
+      border-left: 3px solid #51c9f4;
     }
 
+    .quick-controls-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .quick-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .quick-controls-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .quick-rider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-left: 3px solid var(--quick-accent, var(--accent));
+    }
+
+    .quick-rider-row:nth-child(1) { --quick-accent: #ff642d; }
+    .quick-rider-row:nth-child(2) { --quick-accent: #63c9f2; }
+    .quick-rider-row:nth-child(3) { --quick-accent: #b8f35a; }
+    .quick-rider-row:nth-child(4) { --quick-accent: #b68cff; }
+    .quick-rider-row:nth-child(5) { --quick-accent: #ffd166; }
+    .quick-rider-row:nth-child(6) { --quick-accent: #ff6b9d; }
+    .quick-rider-row:nth-child(7) { --quick-accent: #4ee2c0; }
+    .quick-rider-row:nth-child(8) { --quick-accent: #ffa94d; }
+
+    .quick-rider-meta {
+      min-width: 0;
+    }
+
+    .quick-rider-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--quick-accent, var(--accent));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quick-rider-sub {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      font-family: monospace;
+      margin-top: 2px;
+    }
+
+    .quick-btn {
+      width: auto;
+      margin-bottom: 0;
+      padding: 9px 12px;
+      min-height: 44px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .quick-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: saturate(0.45);
+    }
+
+    /* CRONOMETRO LIVE UI */
     .timer-secondary {
       border-top: 1px solid #333;
       margin-top: 10px;
@@ -230,11 +311,25 @@
       letter-spacing: 0.5px;
     }
 
-    #current-lap-display {
-      display: block;
-      color: var(--accent);
-      font: 800 1.8rem monospace;
-      margin-top: 3px;
+    .participant-best-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(182, 140, 255, 0.1);
+      border: 1px solid rgba(182, 140, 255, 0.25);
+      font-size: 0.78rem;
+      color: #d9c8ff;
+      font-weight: 700;
+    }
+
+    .participant-best-bar strong {
+      font-family: monospace;
+      color: #fff;
+      font-size: 0.95rem;
     }
 
     #timer-riders-container.multi {
@@ -262,6 +357,8 @@
     #timer-riders-container.multi .participant-timer-total { font-size: 1.65rem; }
     #timer-riders-container.multi .timer-secondary { font-size: 0.68rem; }
     #timer-riders-container.multi .timer-secondary strong { display: block; font-size: 1.2rem; margin-top: 2px; }
+    #timer-riders-container.multi .participant-best-bar { font-size: 0.68rem; padding: 5px 7px; }
+    #timer-riders-container.multi .participant-best-bar strong { font-size: 0.82rem; }
     #timer-riders-container.multi .participant-alert-info { font-size: 0.68rem; min-height: 3.6em; }
     #timer-riders-container.multi .participant-lap-button { height: 64px; padding: 8px 4px; font-size: 1rem; }
     #timer-riders-container.multi .lap-table th,
@@ -353,6 +450,22 @@
     }
     .archive-title { font-weight: bold; font-size: 1rem; }
     .archive-sub { color: var(--text-sub); font-size: 0.8rem; }
+    .archive-mode-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-left: 6px;
+      background: rgba(255, 100, 45, 0.16);
+      color: #ff9b70;
+      border: 1px solid rgba(255, 100, 45, 0.35);
+    }
+    .archive-mode-pill.hotlap {
+      background: rgba(182, 140, 255, 0.18);
+      color: #d9c8ff;
+      border-color: rgba(182, 140, 255, 0.4);
+    }
     .archive-folder { background: #252525; border: 1px solid #383838; border-radius: 10px; margin: 10px 0; overflow: hidden; }
     .archive-folder > summary { padding: 14px; cursor: pointer; color: var(--accent); font-weight: bold; }
     .archive-folder-count { float: right; color: var(--text-sub); font-size: 0.8rem; font-weight: normal; }
@@ -506,8 +619,8 @@
     input::placeholder { color: #66717d; }
     label { color: #a4afbb; font-weight: 700; letter-spacing: 0.15px; }
     .calc-info { background: rgba(255,100,45,0.07); border-left-color: var(--accent); border-radius: 10px; color: #c2cbd4; }
-    .btn-duration { background: #11161c; border-color: #303943; color: #c3ccd5; border-radius: 11px; }
-    .btn-duration.active { background: rgba(255,100,45,0.12); border-color: var(--accent); color: #ff9b70; }
+    .btn-mode, .btn-duration { background: #11161c; border-color: #303943; color: #c3ccd5; border-radius: 11px; }
+    .btn-mode.active, .btn-duration.active { background: rgba(255,100,45,0.12); border-color: var(--accent); color: #ff9b70; }
 
     /* ACCENTI COLORATI PER I PILOTI (1-8) */
     .participant-card { border-top: 2px solid var(--rider-accent, var(--accent)); }
@@ -586,6 +699,7 @@
       header.brand-header h1 { font-size: 0.92rem; }
       #timer-riders-container.multi { gap: 7px; }
       #timer-riders-container.multi .participant-card { padding: 8px; }
+      .quick-btn { padding: 8px 9px; font-size: 0.72rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -644,34 +758,52 @@
       <div id="alert-box" class="alert-banner">🚨 CARTELLO -2 GIRI ORA! 🚨</div>
       <div class="card session-status">
         <div class="section-kicker">SESSIONE ATTIVA</div>
-        <div id="live-session-info">Nessuna Manche Configurata</div>
-        <div id="target-alert-info">Configura una manche nella sezione "Setup"</div>
+        <div id="live-session-info">Nessuna Sessione Configurata</div>
+        <div id="target-alert-info">Configura una manche o una sessione giri veloci nella sezione "Setup"</div>
       </div>
+
+      <!-- COMANDI RAPIDI IN ALTO PER TUTTI I PILOTI -->
+      <div id="quick-controls-panel" class="card quick-controls-card hidden">
+        <div class="quick-controls-header">
+          <div class="section-kicker" style="margin-bottom:0;">COMANDI RAPIDI PILOTI</div>
+          <div id="quick-controls-count" style="font-size:0.72rem; color:var(--text-sub); font-weight:700;">0 piloti</div>
+        </div>
+        <div id="quick-controls-list" class="quick-controls-grid"></div>
+      </div>
+
       <button id="main-action-btn" class="big-btn btn-start" onclick="toggleTimer()">AVVIA CRONOMETRO</button>
       <button id="reset-btn" class="big-btn btn-reset" onclick="resetTimerWithConfirmation()">AZZERA</button>
       <div id="timer-riders-container"></div>
     </div>
 
-    <!-- PAGE 2: SETUP MANCHE -->
+    <!-- PAGE 2: SETUP MANCHE / GIRI VELOCI -->
     <div id="page-setup" class="page">
       <div class="card">
-        <h2>⚙️ Configura Manche</h2>
-        
+        <h2>⚙️ Configura Sessione</h2>
+
+        <label>Tipo Sessione</label>
+        <div class="btn-group">
+          <button type="button" id="mode-moto-btn" class="btn-mode active" onclick="setSessionMode('moto', this)">🏁 Manche</button>
+          <button type="button" id="mode-hotlap-btn" class="btn-mode" onclick="setSessionMode('hotlap', this)">⚡ Giri Veloci</button>
+        </div>
+
         <div id="setup-riders-container"></div>
         <button type="button" id="add-setup-rider-btn" class="btn-add-rider" onclick="addSetupRiderSlot()">+ Aggiungi Pilota (max 8)</button>
 
         <label>Pista</label>
         <select id="setup-track" onchange="updateSetupPreview()"></select>
 
-        <label>Durata Manche</label>
-        <div class="btn-group">
-          <button class="btn-duration active" onclick="setDuration(20, this)">20 MIN</button>
-          <button class="btn-duration" onclick="setDuration(25, this)">25 MIN</button>
-          <button class="btn-duration" onclick="setDuration(30, this)">30 MIN</button>
+        <div id="duration-section">
+          <label>Durata Manche</label>
+          <div class="btn-group">
+            <button type="button" class="btn-duration active" onclick="setDuration(20, this)">20 MIN</button>
+            <button type="button" class="btn-duration" onclick="setDuration(25, this)">25 MIN</button>
+            <button type="button" class="btn-duration" onclick="setDuration(30, this)">30 MIN</button>
+          </div>
         </div>
 
         <div id="calc-preview" class="calc-info">
-          Seleziona almeno un pilota e una pista per calcolare l'avviso dei -2 giri.
+          Seleziona almeno un pilota e una pista per configurare la sessione.
         </div>
       </div>
 
@@ -702,9 +834,9 @@
     <!-- PAGE 4: ARCHIVIO -->
     <div id="page-archive" class="page">
       <div class="card">
-        <h2>📁 Archivio Manche</h2>
+        <h2>📁 Archivio Sessioni</h2>
         <div id="archive-list">
-          <div style="color: var(--text-sub); font-size:0.9rem;">Nessuna manche salvata.</div>
+          <div style="color: var(--text-sub); font-size:0.9rem;">Nessuna sessione salvata.</div>
         </div>
         <div id="archive-detail" class="hidden">
           <button class="btn-accent" onclick="returnToArchiveList()">← Torna alle piste</button>
@@ -753,6 +885,8 @@
     ];
     let archive = JSON.parse(localStorage.getItem('mx_archive_v2')) || [];
 
+    let selectedMode = 'moto'; // 'moto' | 'hotlap'
+    let activeSessionMode = 'moto';
     let selectedDurationMin = 20;
     let setupRiderSlots = [""]; // Array da 1 a 8 elementi con i valori scelti
     let currentRiders = [];
@@ -776,13 +910,20 @@
       if (pageId === 'archive') renderArchive();
     }
 
-    // --- GESTIONE SETUP & DROP-DOWN (FINO A 8 PILOTI) ---
+    // --- MODALITÀ & SETUP ---
+    function setSessionMode(mode, btn) {
+      selectedMode = mode === 'hotlap' ? 'hotlap' : 'moto';
+      document.querySelectorAll('.btn-mode').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('duration-section').classList.toggle('hidden', selectedMode === 'hotlap');
+      updateSetupPreview();
+    }
+
     function renderSetupDropdowns() {
       const container = document.getElementById('setup-riders-container');
       const tSelect = document.getElementById('setup-track');
       const previousTrackName = currentTrack && currentTrack.name;
 
-      // Ripristina i piloti correnti se disponibili, altrimenti garantisce almeno 1 slot
       if (currentRiders.length > 0 && setupRiderSlots.every(v => !v)) {
         setupRiderSlots = currentRiders.slice(0, MAX_RIDERS);
       }
@@ -790,7 +931,6 @@
         setupRiderSlots = [riders[0] || ""];
       }
 
-      // Valida i valori negli slot rispetto alla lista piloti e impedisce duplicati
       const seen = new Set();
       setupRiderSlots = setupRiderSlots.slice(0, MAX_RIDERS).map((val, idx) => {
         if (!riders.includes(val) || seen.has(val)) {
@@ -837,6 +977,7 @@
       const previousTrackIndex = tracks.findIndex(track => track.name === previousTrackName);
       tSelect.value = String(previousTrackIndex >= 0 ? previousTrackIndex : (tracks.length ? 0 : ''));
 
+      document.getElementById('duration-section').classList.toggle('hidden', selectedMode === 'hotlap');
       updateSetupPreview();
     }
 
@@ -882,6 +1023,17 @@
 
       const pilotLabel = currentRiders.length === 1 ? "Pilota" : `Piloti (${currentRiders.length})`;
       const pilotInfo = `${pilotLabel}: <b>${currentRiders.map(escapeHtml).join(', ')}</b>`;
+
+      if (selectedMode === 'hotlap') {
+        alertTimeSec = 0;
+        document.getElementById('calc-preview').innerHTML = `
+          ${pilotInfo}<br>
+          Pista: <b>${escapeHtml(currentTrack.name)}</b> · Modalità: <b>⚡ Giri Veloci</b><br>
+          Nessun limite di tempo o avviso -2 giri: focus su Best Lap, delta e ritmo.
+        `;
+        return;
+      }
+
       const totalMancheSec = selectedDurationMin * 60;
       const hasLapTimeReference = Number(currentTrack.lapTimeSec) > 0;
 
@@ -911,12 +1063,18 @@
         return;
       }
 
+      activeSessionMode = selectedMode;
       resetTimer();
       timerParticipants = currentRiders.map(createTimerParticipant);
-      document.getElementById('live-session-info').textContent = `${currentRiders.join(' + ')} @ ${currentTrack.name} (${selectedDurationMin} MIN)`;
-      document.getElementById('target-alert-info').textContent = alertTimeSec > 0
-        ? `Avviso -2 giri previsto a ${formatTimeSec(alertTimeSec)}; ogni pilota registra i propri passaggi.`
-        : "Avviso -2 giri calcolato automaticamente dopo i primi 2 giri di ciascun pilota.";
+
+      const modeLabel = activeSessionMode === 'hotlap' ? 'GIRI VELOCI' : `${selectedDurationMin} MIN`;
+      document.getElementById('live-session-info').textContent = `${currentRiders.join(' + ')} @ ${currentTrack.name} (${modeLabel})`;
+      document.getElementById('target-alert-info').textContent = activeSessionMode === 'hotlap'
+        ? "Modalità Giri Veloci attiva: registra ogni giro per monitorare il Best Lap."
+        : (alertTimeSec > 0
+          ? `Avviso -2 giri previsto a ${formatTimeSec(alertTimeSec)}; ogni pilota registra i propri passaggi.`
+          : "Avviso -2 giri calcolato automaticamente dopo i primi 2 giri di ciascun pilota.");
+
       renderTimerParticipants();
       switchPage('timer', document.querySelectorAll('.nav-btn')[0]);
     }
@@ -958,39 +1116,99 @@
         lastLapTime: 0,
         lapCounter: 0,
         lapTimesHistory: [],
-        alertTimeSec,
-        dynamicAlertTimeSec: alertTimeSec,
+        alertTimeSec: activeSessionMode === 'hotlap' ? 0 : alertTimeSec,
+        dynamicAlertTimeSec: activeSessionMode === 'hotlap' ? 0 : alertTimeSec,
         alertSounded: false
       };
+    }
+
+    function getBestLapDuration(participant) {
+      if (!participant.lapTimesHistory.length) return null;
+      return Math.min(...participant.lapTimesHistory.map(lap => lap.duration));
+    }
+
+    function renderQuickControls() {
+      const panel = document.getElementById('quick-controls-panel');
+      const list = document.getElementById('quick-controls-list');
+      const countEl = document.getElementById('quick-controls-count');
+
+      if (timerParticipants.length === 0) {
+        panel.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+
+      panel.classList.remove('hidden');
+      countEl.textContent = `${timerParticipants.length} ${timerParticipants.length === 1 ? 'pilota' : 'piloti'}`;
+
+      list.innerHTML = timerParticipants.map((participant, index) => {
+        const startLabel = participant.isRunning ? 'Stop' : participant.elapsedTime > 0 ? 'Riprendi' : 'Start';
+        const startClass = participant.isRunning ? 'btn-stop' : 'btn-start';
+        return `
+          <div class="quick-rider-row">
+            <div class="quick-rider-meta">
+              <div class="quick-rider-name">${escapeHtml(participant.rider)}</div>
+              <div class="quick-rider-sub" id="quick-sub-${index}">${formatTimeMs(participant.elapsedTime)} · G${participant.lapCounter}</div>
+            </div>
+            <button type="button" class="quick-btn ${startClass}" id="quick-start-${index}" onclick="toggleParticipantTimer(${index})">${startLabel}</button>
+            <button type="button" class="quick-btn btn-lap" id="quick-lap-${index}" onclick="recordLap(${index})" ${participant.isRunning ? '' : 'disabled'}>Giro</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function syncQuickControlRow(participant, index) {
+      const subEl = document.getElementById(`quick-sub-${index}`);
+      const startBtn = document.getElementById(`quick-start-${index}`);
+      const lapBtn = document.getElementById(`quick-lap-${index}`);
+      if (subEl) subEl.textContent = `${formatTimeMs(participant.elapsedTime)} · G${participant.lapCounter}`;
+      if (startBtn) {
+        startBtn.textContent = participant.isRunning ? 'Stop' : participant.elapsedTime > 0 ? 'Riprendi' : 'Start';
+        startBtn.className = `quick-btn ${participant.isRunning ? 'btn-stop' : 'btn-start'}`;
+      }
+      if (lapBtn) lapBtn.disabled = !participant.isRunning;
     }
 
     function renderTimerParticipants() {
       const container = document.getElementById('timer-riders-container');
       const isMulti = timerParticipants.length >= 2;
+      const isHotlap = activeSessionMode === 'hotlap';
       container.classList.toggle('multi', isMulti);
 
+      renderQuickControls();
+
       if (timerParticipants.length === 0) {
-        container.innerHTML = '<div class="card" style="color:var(--text-sub);text-align:center;">Configura una manche e scegli da 1 a 8 piloti.</div>';
+        container.innerHTML = '<div class="card" style="color:var(--text-sub);text-align:center;">Configura una sessione e scegli da 1 a 8 piloti.</div>';
         updateTimerControls();
         return;
       }
 
-      container.innerHTML = timerParticipants.map((participant, index) => `
-        <div class="card participant-card">
-          <h2>🏁 ${escapeHtml(participant.rider)}</h2>
-          <div class="participant-total-label">TEMPO TOTALE</div>
-          <div class="participant-timer-total" id="timer-total-${index}">${formatTimeMs(participant.elapsedTime)}</div>
-          <div class="timer-secondary">Giro attuale <strong id="current-lap-${index}">${formatTimeMs(participant.elapsedTime - participant.lastLapTime)}</strong></div>
-          <div class="participant-alert-info" id="participant-alert-${index}">${participant.dynamicAlertTimeSec > 0 ? `Avviso -2 giri previsto a ${formatTimeSec(participant.dynamicAlertTimeSec)}` : 'Avviso calcolato dopo i primi 2 giri'}</div>
-          ${isMulti ? `<button class="big-btn participant-start-button ${participant.isRunning ? 'btn-stop' : 'btn-start'}" id="participant-start-${index}" onclick="toggleParticipantTimer(${index})">${participant.isRunning ? 'PAUSA / FERMA' : participant.elapsedTime > 0 ? 'RIPRENDI' : 'AVVIA'}</button>` : ''}
-          <button class="big-btn btn-lap participant-lap-button" onclick="recordLap(${index})" ${participant.isRunning ? '' : 'disabled'}>REGISTRA GIRO</button>
-          <h3>Giri completati: <span id="lap-count-${index}">${participant.lapCounter}</span></h3>
-          <table class="lap-table">
-            <thead><tr><th>Giro</th><th>Parziale</th><th>Delta</th><th>Totale</th></tr></thead>
-            <tbody id="lap-list-${index}"><tr><td colspan="4" style="color:var(--text-sub);">Avvia il cronometro e registra il primo giro.</td></tr></tbody>
-          </table>
-        </div>
-      `).join('');
+      container.innerHTML = timerParticipants.map((participant, index) => {
+        const bestDuration = getBestLapDuration(participant);
+        const infoText = isHotlap
+          ? 'Modalità Giri Veloci · Focus su Best Lap'
+          : (participant.dynamicAlertTimeSec > 0
+            ? `Avviso -2 giri previsto a ${formatTimeSec(participant.dynamicAlertTimeSec)}`
+            : 'Avviso calcolato dopo i primi 2 giri');
+
+        return `
+          <div class="card participant-card">
+            <h2>🏁 ${escapeHtml(participant.rider)}</h2>
+            <div class="participant-total-label">TEMPO TOTALE</div>
+            <div class="participant-timer-total" id="timer-total-${index}">${formatTimeMs(participant.elapsedTime)}</div>
+            <div class="timer-secondary">Giro attuale <strong id="current-lap-${index}">${formatTimeMs(participant.elapsedTime - participant.lastLapTime)}</strong></div>
+            <div class="participant-best-bar"><span>⚡ Best Lap</span><strong id="best-lap-${index}">${bestDuration === null ? '—' : formatTimeMs(bestDuration)}</strong></div>
+            <div class="participant-alert-info" id="participant-alert-${index}">${infoText}</div>
+            ${isMulti ? `<button class="big-btn participant-start-button ${participant.isRunning ? 'btn-stop' : 'btn-start'}" id="participant-start-${index}" onclick="toggleParticipantTimer(${index})">${participant.isRunning ? 'PAUSA / FERMA' : participant.elapsedTime > 0 ? 'RIPRENDI' : 'AVVIA'}</button>` : ''}
+            <button class="big-btn btn-lap participant-lap-button" onclick="recordLap(${index})" ${participant.isRunning ? '' : 'disabled'}>REGISTRA GIRO</button>
+            <h3>Giri completati: <span id="lap-count-${index}">${participant.lapCounter}</span></h3>
+            <table class="lap-table">
+              <thead><tr><th>Giro</th><th>Parziale</th><th>Delta</th><th>Totale</th></tr></thead>
+              <tbody id="lap-list-${index}"><tr><td colspan="4" style="color:var(--text-sub);">Avvia il cronometro e registra il primo giro.</td></tr></tbody>
+            </table>
+          </div>
+        `;
+      }).join('');
 
       timerParticipants.forEach((participant, index) => renderLapTable(participant, index));
       updateTimerControls();
@@ -1015,12 +1233,13 @@
           startBtn.className = `big-btn participant-start-button ${participant.isRunning ? 'btn-stop' : 'btn-start'}`;
         }
         if (lapBtn) lapBtn.disabled = !participant.isRunning;
+        syncQuickControlRow(participant, index);
       });
     }
 
     function toggleTimer() {
       if (timerParticipants.length !== 1 || !currentTrack) {
-        alert("Prima imposta la manche e seleziona almeno un pilota dalla sezione Setup!");
+        alert("Prima imposta la sessione e seleziona almeno un pilota dalla sezione Setup!");
         switchPage('setup', document.querySelectorAll('.nav-btn')[1]);
         return;
       }
@@ -1049,7 +1268,7 @@
       }
 
       updateTimerControls();
-      if (!participant.isRunning && participant.lapCounter > 0 && confirm(`Vuoi salvare la manche di ${participant.rider} nell'archivio?`)) {
+      if (!participant.isRunning && participant.lapCounter > 0 && confirm(`Vuoi salvare la sessione di ${participant.rider} nell'archivio?`)) {
         saveSessionToArchive([participant]);
       }
     }
@@ -1078,12 +1297,15 @@
         const lapDisplay = document.getElementById(`current-lap-${index}`);
         if (totalDisplay) totalDisplay.textContent = formatTimeMs(participant.elapsedTime);
         if (lapDisplay) lapDisplay.textContent = formatTimeMs(participant.elapsedTime - participant.lastLapTime);
+        syncQuickControlRow(participant, index);
 
-        const currentSec = participant.elapsedTime / 1000;
-        const targetSec = participant.lapCounter >= 2 ? participant.dynamicAlertTimeSec : participant.alertTimeSec;
-        if (currentSec >= targetSec && targetSec > 0 && !participant.alertSounded) {
-          participant.alertSounded = true;
-          triggerAlert(participant.rider);
+        if (activeSessionMode === 'moto') {
+          const currentSec = participant.elapsedTime / 1000;
+          const targetSec = participant.lapCounter >= 2 ? participant.dynamicAlertTimeSec : participant.alertTimeSec;
+          if (currentSec >= targetSec && targetSec > 0 && !participant.alertSounded) {
+            participant.alertSounded = true;
+            triggerAlert(participant.rider);
+          }
         }
       });
     }
@@ -1115,10 +1337,14 @@
 
       const countDisplay = document.getElementById(`lap-count-${participantIndex}`);
       const lapDisplay = document.getElementById(`current-lap-${participantIndex}`);
+      const bestDisplay = document.getElementById(`best-lap-${participantIndex}`);
       if (countDisplay) countDisplay.textContent = participant.lapCounter;
       if (lapDisplay) lapDisplay.textContent = "00:00.0";
+      const bestDuration = getBestLapDuration(participant);
+      if (bestDisplay && bestDuration !== null) bestDisplay.textContent = formatTimeMs(bestDuration);
+      syncQuickControlRow(participant, participantIndex);
 
-      if (participant.lapCounter >= 2) {
+      if (activeSessionMode === 'moto' && participant.lapCounter >= 2) {
         const sumDuration = participant.lapTimesHistory.reduce((sum, lap) => sum + lap.duration, 0);
         const avgLapSec = (sumDuration / participant.lapCounter) / 1000;
         const estimatedLaps = Math.round((selectedDurationMin * 60) / avgLapSec);
@@ -1135,7 +1361,7 @@
       const tbody = document.getElementById(`lap-list-${participantIndex}`);
       if (!tbody) return;
       if (participant.lapTimesHistory.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-sub);">Avvia la manche e registra il primo giro.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-sub);">Avvia la sessione e registra il primo giro.</td></tr>';
         return;
       }
 
@@ -1172,19 +1398,23 @@
       const dateLabel = now.toLocaleDateString('it-IT');
       const timeLabel = now.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
       participantsToSave.filter(participant => participant.lapCounter > 0).forEach(participant => {
+        const durations = participant.lapTimesHistory.map(lap => Number(lap.duration)).filter(d => Number.isFinite(d) && d >= 0);
+        const bestLapMs = durations.length ? Math.min(...durations) : null;
         archive.unshift({
           date: `${dateLabel} ${timeLabel}`,
           dateKey: localDateKey,
+          mode: activeSessionMode,
           rider: participant.rider,
           track: currentTrack.name,
-          durationMin: selectedDurationMin,
+          durationMin: activeSessionMode === 'hotlap' ? null : selectedDurationMin,
           totalLaps: participant.lapCounter,
+          bestLap: bestLapMs === null ? "—" : formatTimeMs(bestLapMs),
           totalTime: formatTimeMs(participant.elapsedTime),
           laps: participant.lapTimesHistory.map(lap => ({ ...lap }))
         });
       });
       localStorage.setItem('mx_archive_v2', JSON.stringify(archive));
-      alert("Manche salvata con successo nell'Archivio!");
+      alert("Sessione salvata con successo nell'Archivio!");
     }
 
     function archiveDateInfo(item) {
@@ -1202,7 +1432,7 @@
       document.getElementById('archive-detail').classList.add('hidden');
       container.classList.remove('hidden');
       if (archive.length === 0) {
-        container.innerHTML = '<div style="color: var(--text-sub); font-size:0.9rem;">Nessuna manche salvata.</div>';
+        container.innerHTML = '<div style="color: var(--text-sub); font-size:0.9rem;">Nessuna sessione salvata.</div>';
         return;
       }
 
@@ -1226,25 +1456,32 @@
         const dateMarkup = dateGroups.map(([, group]) => `
           <div class="archive-date-group">
             <div class="archive-date-title">📅 ${escapeHtml(group.label)}</div>
-            ${group.sessions.map(({ item, index }) => `
-              <div class="archive-item">
-                <div class="archive-header">
-                  <span class="archive-title">${escapeHtml(item.rider || "Pilota")}</span>
-                  <span class="archive-sub">${escapeHtml((item.date || "").split(' ').slice(1).join(' '))}</span>
+            ${group.sessions.map(({ item, index }) => {
+              const isHotlap = item.mode === 'hotlap';
+              const modeBadge = `<span class="archive-mode-pill ${isHotlap ? 'hotlap' : ''}">${isHotlap ? '⚡ GIRI VELOCI' : `🏁 ${escapeHtml(item.durationMin ?? "—")} MIN`}</span>`;
+              const extraStat = isHotlap
+                ? `Best: <b>${escapeHtml(item.bestLap || "—")}</b>`
+                : `Tempo: <b>${escapeHtml(item.totalTime || "—")}</b>`;
+              return `
+                <div class="archive-item">
+                  <div class="archive-header">
+                    <span class="archive-title">${escapeHtml(item.rider || "Pilota")}${modeBadge}</span>
+                    <span class="archive-sub">${escapeHtml((item.date || "").split(' ').slice(1).join(' '))}</span>
+                  </div>
+                  <div style="font-size:0.85rem; margin-top:5px; color:var(--text-sub);">
+                    Giri: <b>${escapeHtml(item.totalLaps ?? 0)}</b> | ${extraStat}
+                  </div>
+                  <div class="archive-session-actions">
+                    <button class="btn-accent" onclick="openArchiveSession(${index})">Consulta</button>
+                    <button class="btn-print" onclick="printArchiveSession(${index})">Stampa PDF</button>
+                  </div>
                 </div>
-                <div style="font-size:0.85rem; margin-top:5px; color:var(--text-sub);">
-                  Manche ${escapeHtml(item.durationMin ?? "—")} min | Giri: <b>${escapeHtml(item.totalLaps ?? 0)}</b> | Tempo: <b>${escapeHtml(item.totalTime || "—")}</b>
-                </div>
-                <div class="archive-session-actions">
-                  <button class="btn-accent" onclick="openArchiveSession(${index})">Consulta</button>
-                  <button class="btn-print" onclick="printArchiveSession(${index})">Stampa PDF</button>
-                </div>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         `).join('');
 
-        return `<details class="archive-folder"><summary>📁 ${escapeHtml(trackName)}<span class="archive-folder-count">${sessionCount} manche</span></summary>${dateMarkup}</details>`;
+        return `<details class="archive-folder"><summary>📁 ${escapeHtml(trackName)}<span class="archive-folder-count">${sessionCount} sessioni</span></summary>${dateMarkup}</details>`;
       }).join('');
     }
 
@@ -1252,13 +1489,18 @@
       const session = archive[index];
       if (!session) return;
 
+      const isHotlap = session.mode === 'hotlap';
+      const laps = Array.isArray(session.laps) ? session.laps : [];
+      const durations = laps.map(lap => Number(lap.duration)).filter(d => Number.isFinite(d) && d >= 0);
+      const bestLapMs = durations.length ? Math.min(...durations) : null;
+      const modeLabel = isHotlap ? 'Giri Veloci' : `Manche ${session.durationMin ?? "—"} min`;
+
       document.getElementById('archive-list').classList.add('hidden');
       document.getElementById('archive-detail').classList.remove('hidden');
       document.getElementById('archive-session-title').textContent = `${session.rider || "Pilota"} @ ${session.track || "Pista"}`;
-      document.getElementById('archive-session-meta').textContent = `${session.date || "Data sconosciuta"} · Manche ${session.durationMin ?? "—"} min · ${session.totalLaps ?? 0} giri · Totale ${session.totalTime || "—"}`;
+      document.getElementById('archive-session-meta').textContent = `${session.date || "Data sconosciuta"} · ${modeLabel} · ${session.totalLaps ?? 0} giri · Best ${bestLapMs === null ? (session.bestLap || "—") : formatTimeMs(bestLapMs)} · Totale ${session.totalTime || "—"}`;
 
       const tbody = document.getElementById('archive-lap-list');
-      const laps = Array.isArray(session.laps) ? session.laps : [];
       if (laps.length === 0) {
         tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-sub);">Nessun dettaglio giro salvato.</td></tr>';
         return;
@@ -1269,7 +1511,8 @@
         const diffMs = previousDuration === null ? null : Number(lap.duration) - previousDuration;
         const delta = diffMs === null ? '—' : `${diffMs > 0 ? '+' : ''}${(diffMs / 1000).toFixed(1)}s`;
         const deltaColor = diffMs === null ? 'var(--text-sub)' : diffMs < 0 ? 'var(--green-perf)' : diffMs > 0 ? 'var(--red-perf)' : 'var(--text-sub)';
-        return `<tr><td>Giro ${escapeHtml(lap.lap ?? index + 1)}</td><td>${formatTimeMs(Number(lap.duration) || 0)}</td><td style="color:${deltaColor};">${delta}</td><td style="color:var(--text-sub);">${formatTimeMs(Number(lap.total) || 0)}</td></tr>`;
+        const isBest = bestLapMs !== null && Number(lap.duration) === bestLapMs;
+        return `<tr><td>Giro ${escapeHtml(lap.lap ?? index + 1)}</td><td>${formatTimeMs(Number(lap.duration) || 0)}${isBest ? ' ⚡' : ''}</td><td style="color:${deltaColor};">${delta}</td><td style="color:var(--text-sub);">${formatTimeMs(Number(lap.total) || 0)}</td></tr>`;
       }).join('');
     }
 
@@ -1277,6 +1520,7 @@
       const session = archive[index];
       if (!session) return;
 
+      const isHotlap = session.mode === 'hotlap';
       const laps = Array.isArray(session.laps) ? session.laps : [];
       const durations = laps.map(lap => Number(lap.duration)).filter(duration => Number.isFinite(duration) && duration >= 0);
       const bestLap = durations.length ? Math.min(...durations) : null;
@@ -1293,6 +1537,7 @@
       }).join('');
 
       const dateLabel = String(session.date || "Data non disponibile");
+      const modeText = isHotlap ? "Giri Veloci" : `Durata manche: ${escapeHtml(session.durationMin ?? "—")} min`;
       const printSheet = document.getElementById('print-sheet');
       printSheet.setAttribute('aria-hidden', 'false');
       printSheet.innerHTML = `
@@ -1304,9 +1549,9 @@
           </div>
           <div class="pdf-accent-line"></div>
           <section class="pdf-heading">
-            <div class="pdf-heading-kicker">REPORT MANCHE · ${escapeHtml(dateLabel)}</div>
+            <div class="pdf-heading-kicker">REPORT ${isHotlap ? 'GIRI VELOCI' : 'MANCHE'} · ${escapeHtml(dateLabel)}</div>
             <h1>${escapeHtml(session.track || "Pista")}</h1>
-            <p>Pilota: <strong>${escapeHtml(session.rider || "Pilota")}</strong> · Durata manche: ${escapeHtml(session.durationMin ?? "—")} min</p>
+            <p>Pilota: <strong>${escapeHtml(session.rider || "Pilota")}</strong> · ${modeText}</p>
           </section>
           <section class="pdf-stats">
             <div class="pdf-stat"><span>Tempo totale</span><strong>${escapeHtml(session.totalTime || "—")}</strong></div>
@@ -1315,7 +1560,7 @@
           </section>
           <section>
             <h2 class="pdf-section-title">Dettaglio giri</h2>
-            ${lapRows ? `<table class="pdf-lap-table"><thead><tr><th>Giro</th><th>Parziale</th><th>Delta</th><th>Tempo cumulativo</th></tr></thead><tbody>${lapRows}</tbody></table>` : '<div class="pdf-empty">Questa manche non contiene giri registrati.</div>'}
+            ${lapRows ? `<table class="pdf-lap-table"><thead><tr><th>Giro</th><th>Parziale</th><th>Delta</th><th>Tempo cumulativo</th></tr></thead><tbody>${lapRows}</tbody></table>` : '<div class="pdf-empty">Questa sessione non contiene giri registrati.</div>'}
           </section>
           <footer class="pdf-footer"><span>MX CHRONO PRO · TRACKSIDE TIMING</span><span>Media giro: ${averageLap === null ? "—" : formatTimeMs(averageLap)}</span></footer>
         </article>
