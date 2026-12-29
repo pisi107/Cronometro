@@ -349,8 +349,6 @@
     .participant-card h2 { margin-bottom: 12px; overflow-wrap: anywhere; }
     .participant-timer-total { color: #fff; font: 900 3rem monospace; text-align: center; margin: 2px 0; }
     .participant-alert-info { color: var(--text-sub); font-size: 0.8rem; text-align: center; margin: 10px 0; min-height: 2.4em; }
-    .participant-lap-button { height: 76px; touch-action: manipulation; }
-    .participant-lap-button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     #timer-riders-container.multi .participant-card { padding: 10px; margin-bottom: 0; }
     #timer-riders-container.multi .participant-card h2 { font-size: 0.9rem; }
@@ -360,7 +358,6 @@
     #timer-riders-container.multi .participant-best-bar { font-size: 0.68rem; padding: 5px 7px; }
     #timer-riders-container.multi .participant-best-bar strong { font-size: 0.82rem; }
     #timer-riders-container.multi .participant-alert-info { font-size: 0.68rem; min-height: 3.6em; }
-    #timer-riders-container.multi .participant-lap-button { height: 64px; padding: 8px 4px; font-size: 1rem; }
     #timer-riders-container.multi .lap-table th,
     #timer-riders-container.multi .lap-table td { padding: 6px 2px; font-size: 0.68rem; }
     #timer-riders-container.multi .lap-table th:nth-child(4),
@@ -399,6 +396,13 @@
     .btn-start { background: var(--success); color: white; }
     .btn-stop { background: var(--danger); color: white; }
     .btn-reset { height: 52px; background: #252525; border: 1px solid #555; color: #ff8a80; font-size: 1rem; }
+    .btn-archive-send {
+      margin-top: 14px;
+      height: 62px;
+      font-size: 1.08rem;
+      background: linear-gradient(135deg, #ff884a, var(--accent));
+      color: #fff;
+    }
 
     /* TABELLE TEMPI */
     .lap-table {
@@ -651,8 +655,6 @@
     .btn-stop { background: linear-gradient(135deg, #ff696c, #e53c4c); color: white; }
     .btn-lap { background: linear-gradient(135deg, #51c9f4, #198cda); color: #07131c; box-shadow: 0 8px 24px rgba(47,166,225,0.18); }
     .btn-reset { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.12); color: #ff9b8c; box-shadow: none; }
-    .participant-start-button { height: 58px; font-size: 0.96rem; }
-    .participant-lap-button:disabled { filter: saturate(0.45); box-shadow: none; }
     .btn-accent { background: linear-gradient(135deg, #ff884a, var(--accent)); border-radius: 11px; box-shadow: 0 8px 22px rgba(255,100,45,0.14); }
 
     .lap-table { border-collapse: separate; border-spacing: 0; overflow: hidden; border-radius: 10px; }
@@ -774,6 +776,7 @@
       <button id="main-action-btn" class="big-btn btn-start" onclick="toggleTimer()">AVVIA CRONOMETRO</button>
       <button id="reset-btn" class="big-btn btn-reset" onclick="resetTimerWithConfirmation()">AZZERA</button>
       <div id="timer-riders-container"></div>
+      <button id="send-archive-btn" class="big-btn btn-archive-send" onclick="sendSessionToArchive()">📥 INVIA ALL'ARCHIVIO</button>
     </div>
 
     <!-- PAGE 2: SETUP MANCHE / GIRI VELOCI -->
@@ -1070,7 +1073,7 @@
       const modeLabel = activeSessionMode === 'hotlap' ? 'GIRI VELOCI' : `${selectedDurationMin} MIN`;
       document.getElementById('live-session-info').textContent = `${currentRiders.join(' + ')} @ ${currentTrack.name} (${modeLabel})`;
       document.getElementById('target-alert-info').textContent = activeSessionMode === 'hotlap'
-        ? "Modalità Giri Veloci attiva: registra ogni giro per monitorare il Best Lap."
+        ? "Modalità Giri Veloci attiva: usa Start/Stop e Giro in alto per monitorare il Best Lap."
         : (alertTimeSec > 0
           ? `Avviso -2 giri previsto a ${formatTimeSec(alertTimeSec)}; ogni pilota registra i propri passaggi.`
           : "Avviso -2 giri calcolato automaticamente dopo i primi 2 giri di ciascun pilota.");
@@ -1142,7 +1145,7 @@
       countEl.textContent = `${timerParticipants.length} ${timerParticipants.length === 1 ? 'pilota' : 'piloti'}`;
 
       list.innerHTML = timerParticipants.map((participant, index) => {
-        const startLabel = participant.isRunning ? 'Stop' : participant.elapsedTime > 0 ? 'Riprendi' : 'Start';
+        const startLabel = participant.isRunning ? 'Stop' : 'Start';
         const startClass = participant.isRunning ? 'btn-stop' : 'btn-start';
         return `
           <div class="quick-rider-row">
@@ -1163,7 +1166,7 @@
       const lapBtn = document.getElementById(`quick-lap-${index}`);
       if (subEl) subEl.textContent = `${formatTimeMs(participant.elapsedTime)} · G${participant.lapCounter}`;
       if (startBtn) {
-        startBtn.textContent = participant.isRunning ? 'Stop' : participant.elapsedTime > 0 ? 'Riprendi' : 'Start';
+        startBtn.textContent = participant.isRunning ? 'Stop' : 'Start';
         startBtn.className = `quick-btn ${participant.isRunning ? 'btn-stop' : 'btn-start'}`;
       }
       if (lapBtn) lapBtn.disabled = !participant.isRunning;
@@ -1199,12 +1202,10 @@
             <div class="timer-secondary">Giro attuale <strong id="current-lap-${index}">${formatTimeMs(participant.elapsedTime - participant.lastLapTime)}</strong></div>
             <div class="participant-best-bar"><span>⚡ Best Lap</span><strong id="best-lap-${index}">${bestDuration === null ? '—' : formatTimeMs(bestDuration)}</strong></div>
             <div class="participant-alert-info" id="participant-alert-${index}">${infoText}</div>
-            ${isMulti ? `<button class="big-btn participant-start-button ${participant.isRunning ? 'btn-stop' : 'btn-start'}" id="participant-start-${index}" onclick="toggleParticipantTimer(${index})">${participant.isRunning ? 'PAUSA / FERMA' : participant.elapsedTime > 0 ? 'RIPRENDI' : 'AVVIA'}</button>` : ''}
-            <button class="big-btn btn-lap participant-lap-button" onclick="recordLap(${index})" ${participant.isRunning ? '' : 'disabled'}>REGISTRA GIRO</button>
             <h3>Giri completati: <span id="lap-count-${index}">${participant.lapCounter}</span></h3>
             <table class="lap-table">
               <thead><tr><th>Giro</th><th>Parziale</th><th>Delta</th><th>Totale</th></tr></thead>
-              <tbody id="lap-list-${index}"><tr><td colspan="4" style="color:var(--text-sub);">Avvia il cronometro e registra il primo giro.</td></tr></tbody>
+              <tbody id="lap-list-${index}"><tr><td colspan="4" style="color:var(--text-sub);">Nessun giro registrato.</td></tr></tbody>
             </table>
           </div>
         `;
@@ -1221,18 +1222,17 @@
 
       if (!isMulti && timerParticipants.length === 1) {
         const participant = timerParticipants[0];
-        mainBtn.textContent = participant.isRunning ? "PAUSA / FERMA" : participant.elapsedTime > 0 ? "RIPRENDI / SALVA" : "AVVIA CRONOMETRO";
+        mainBtn.textContent = participant.isRunning ? "STOP CRONOMETRO" : "AVVIA CRONOMETRO";
         mainBtn.className = `big-btn ${participant.isRunning ? 'btn-stop' : 'btn-start'}`;
       }
 
+      const sendBtn = document.getElementById('send-archive-btn');
+      const hasAnyLap = timerParticipants.some(item => item.lapCounter > 0);
+      sendBtn.classList.toggle('hidden', timerParticipants.length === 0);
+      sendBtn.disabled = !hasAnyLap;
+      sendBtn.style.opacity = hasAnyLap ? '1' : '0.45';
+
       timerParticipants.forEach((participant, index) => {
-        const startBtn = document.getElementById(`participant-start-${index}`);
-        const lapBtn = document.querySelectorAll('.participant-lap-button')[index];
-        if (startBtn) {
-          startBtn.textContent = participant.isRunning ? "PAUSA / FERMA" : participant.elapsedTime > 0 ? "RIPRENDI" : "AVVIA";
-          startBtn.className = `big-btn participant-start-button ${participant.isRunning ? 'btn-stop' : 'btn-start'}`;
-        }
-        if (lapBtn) lapBtn.disabled = !participant.isRunning;
         syncQuickControlRow(participant, index);
       });
     }
@@ -1268,9 +1268,6 @@
       }
 
       updateTimerControls();
-      if (!participant.isRunning && participant.lapCounter > 0 && confirm(`Vuoi salvare la sessione di ${participant.rider} nell'archivio?`)) {
-        saveSessionToArchive([participant]);
-      }
     }
 
     function resetTimer() {
@@ -1343,6 +1340,7 @@
       const bestDuration = getBestLapDuration(participant);
       if (bestDisplay && bestDuration !== null) bestDisplay.textContent = formatTimeMs(bestDuration);
       syncQuickControlRow(participant, participantIndex);
+      updateTimerControls();
 
       if (activeSessionMode === 'moto' && participant.lapCounter >= 2) {
         const sumDuration = participant.lapTimesHistory.reduce((sum, lap) => sum + lap.duration, 0);
@@ -1361,7 +1359,7 @@
       const tbody = document.getElementById(`lap-list-${participantIndex}`);
       if (!tbody) return;
       if (participant.lapTimesHistory.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-sub);">Avvia la sessione e registra il primo giro.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-sub);">Nessun giro registrato.</td></tr>';
         return;
       }
 
@@ -1392,12 +1390,26 @@
     }
 
     // --- ARCHIVIO ---
+    function sendSessionToArchive() {
+      if (!currentTrack || timerParticipants.length === 0) {
+        alert("Nessuna sessione attiva da inviare all'archivio.");
+        return;
+      }
+      const participantsWithLaps = timerParticipants.filter(participant => participant.lapCounter > 0);
+      if (participantsWithLaps.length === 0) {
+        alert("Registra almeno un giro prima di inviare all'archivio.");
+        return;
+      }
+      saveSessionToArchive(participantsWithLaps);
+    }
+
     function saveSessionToArchive(participantsToSave) {
       const now = new Date();
       const localDateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       const dateLabel = now.toLocaleDateString('it-IT');
       const timeLabel = now.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
       participantsToSave.filter(participant => participant.lapCounter > 0).forEach(participant => {
+        const currentElapsed = participant.isRunning ? (Date.now() - participant.startTime) : participant.elapsedTime;
         const durations = participant.lapTimesHistory.map(lap => Number(lap.duration)).filter(d => Number.isFinite(d) && d >= 0);
         const bestLapMs = durations.length ? Math.min(...durations) : null;
         archive.unshift({
@@ -1409,12 +1421,12 @@
           durationMin: activeSessionMode === 'hotlap' ? null : selectedDurationMin,
           totalLaps: participant.lapCounter,
           bestLap: bestLapMs === null ? "—" : formatTimeMs(bestLapMs),
-          totalTime: formatTimeMs(participant.elapsedTime),
+          totalTime: formatTimeMs(currentElapsed),
           laps: participant.lapTimesHistory.map(lap => ({ ...lap }))
         });
       });
       localStorage.setItem('mx_archive_v2', JSON.stringify(archive));
-      alert("Sessione salvata con successo nell'Archivio!");
+      alert("Sessione inviata all'Archivio!");
     }
 
     function archiveDateInfo(item) {
